@@ -288,12 +288,50 @@
   .about-box p{max-width:780px;color:#d6d2df;font-size:1.03rem}
 
   /* Process */
-  .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+  .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}
   .steps .card h3{padding-inline-end:0}
   .steps .card::before{
     counter-increment:s;content:"0" counter(s);
     background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
     font-weight:800;font-size:1.75rem;display:block;margin-bottom:8px;line-height:1;
+  }
+  .evolve-bar{
+    margin-top:18px;
+    padding:20px 26px;
+    border-radius:18px;
+    background:
+      linear-gradient(120deg,rgba(112,32,192,.18) 0%,rgba(19,19,28,.96) 50%,rgba(208,160,48,.14) 100%);
+    border:1px solid rgba(144,72,232,.48);
+    box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(232,199,90,.22);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;
+    position:relative;overflow:hidden;
+  }
+  .evolve-bar::before{
+    content:"";position:absolute;inset-inline:0;top:0;height:2px;
+    background:linear-gradient(90deg,var(--purple-bright),var(--gold-bright),var(--purple-bright));
+  }
+  .evolve-main{display:flex;align-items:center;gap:18px;flex:1;min-width:260px}
+  .evolve-num{
+    font-weight:800;font-size:1.15rem;letter-spacing:.4px;
+    padding:8px 14px;border-radius:12px;
+    background:rgba(112,32,192,.24);
+    border:1px solid rgba(208,160,48,.45);
+    color:var(--gold-bright);
+    white-space:nowrap;flex-shrink:0;
+  }
+  .evolve-text h3{font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:2px}
+  .evolve-text p{font-size:.9rem;color:#d6d2df;margin:0}
+  .evolve-pills{display:flex;flex-wrap:wrap;gap:6px}
+  .evolve-pills span{
+    font-size:.73rem;font-weight:600;padding:4px 11px;border-radius:999px;
+    background:rgba(208,160,48,.12);
+    border:1px solid rgba(208,160,48,.34);
+    color:var(--gold-bright);
+    white-space:nowrap;
+  }
+  @media(max-width:720px){
+    .evolve-bar{padding:18px}
+    .evolve-main{flex-direction:column;align-items:flex-start;gap:10px}
   }
 
   /* Contact */
@@ -563,7 +601,22 @@
     <div class="card"><h3 data-en="Specify" data-ar="تحديد المتطلبات"></h3><p data-en="Clear architecture specs covering modules, roles, edge cases, and security boundaries before writing a line of code." data-ar="نفهم احتياجك بدقة ونحدد الميزات والصلاحيات والتفاصيل المهمة قبل بدء التنفيذ."></p></div>
     <div class="card"><h3 data-en="Architect" data-ar="تصميم الأساس"></h3><p data-en="Right-sized stack, multi-tenant data models, strict access rules, and performance budgets from day one." data-ar="اختيار التقنيات الأنسب وبناء قاعدة البيانات والحماية لضمان السرعة والأمان."></p></div>
     <div class="card"><h3 data-en="Build & Verify" data-ar="التنفيذ والاختبار"></h3><p data-en="Rapid iterative execution with modern tooling — backed by real automated tests, reviews, and audits owned by me." data-ar="تنفيذ سريع مع متابعة مستمرة، ومراجعة واختبار كل جزء بدقة قبل التسليم."></p></div>
-    <div class="card"><h3 data-en="Ship & Evolve" data-ar="الإطلاق والتطوير المستمر"></h3><p data-en="Hardened deployments with built-in auto-updates and feedback-driven fixes on supported projects — keeping your software fast, patched, and growing after launch." data-ar="إطلاق آمن مع تحديثات تلقائية ومعالجة سريعة للملاحظات والأخطاء في المشاريع المدعومة — ليبقى النظام محدّثاً ومستقراً بعد الإطلاق."></p></div>
+    <div class="card"><h3 data-en="Ship" data-ar="الإطلاق"></h3><p data-en="Hardened deployments, live and ready for real users — with clean, maintainable foundations built to last." data-ar="إطلاق المشروع بشكل آمن وجاهز للاستخدام الفعلي، مع أساس برمجي نظيف وسهل الصيانة."></p></div>
+  </div>
+  <div class="evolve-bar">
+    <div class="evolve-main">
+      <div class="evolve-num">05 · ∞</div>
+      <div class="evolve-text">
+        <h3 data-en="Evolve — Continuous Care" data-ar="التطوير المستمر بعد الإطلاق"></h3>
+        <p data-en="Supported projects include built-in auto-updates and feedback-driven fixes so your software keeps getting sharper after launch."
+           data-ar="تتضمن المشاريع المدعومة تحديثات تلقائية ومعالجة سريعة للملاحظات والأخطاء ليبقى النظام مستقراً ومتطوراً باستمرار."></p>
+      </div>
+    </div>
+    <div class="evolve-pills">
+      <span data-en="Auto-Updates" data-ar="تحديثات تلقائية"></span>
+      <span data-en="Feedback-Driven Fixes" data-ar="معالجة الملاحظات"></span>
+      <span data-en="Ongoing Support" data-ar="دعم مستمر"></span>
+    </div>
   </div>
 </div></section>
 
