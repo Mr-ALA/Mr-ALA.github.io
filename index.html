@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr. ALA | Software Architect & Developer</title>
+<meta name="description" content="100% Saudi software developer building secure, bilingual web platforms, PWAs, desktop utilities, Android suites, and creative tooling.">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root{
+    --bg:#09090d;
+    --bg-elev:#101017;
+    --card:#13131c;
+    --card-hover:#181824;
+    --line:#272434;
+    --line-gold:rgba(208,160,48,.38);
+    --text:#f7f5f0;
+    --muted:#a6a1b5;
+    --gold-deep:#b08010;
+    --gold:#d0a030;
+    --gold-bright:#e8c75a;
+    --gold-grad:linear-gradient(135deg,#b08010 0%,#e0c050 50%,#c09020 100%);
+    --purple-deep:#6010b0;
+    --purple:#7020c0;
+    --purple-bright:#9048e8;
+    --brand-grad:linear-gradient(110deg,#e8c75a 0%,#d0a030 45%,#9048e8 100%);
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    background:
+      radial-gradient(ellipse 75% 45% at 50% -10%,rgba(112,32,192,.18),transparent 65%),
+      radial-gradient(ellipse 55% 40% at 85% 15%,rgba(208,160,48,.10),transparent 60%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.68;
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:auto;padding:0 24px}
+
+  /* Navigation */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(9,9,13,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.4px;font-size:1.05rem}
+  .brand-mark{
+    width:42px;height:42px;
+    display:grid;place-items:center;
+    flex-shrink:0;
+  }
+  .brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
+  .brand span{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:24px;list-style:none;padding:0;font-size:.94rem;color:var(--muted)}
+  nav ul a{transition:.2s}
+  nav ul a:hover{color:var(--gold-bright)}
+  button.lang{
+    background:rgba(208,160,48,.08);
+    border:1px solid var(--line-gold);
+    color:var(--gold-bright);
+    padding:7px 16px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.88rem;font-weight:600;transition:.2s;
+  }
+  button.lang:hover{background:rgba(112,32,192,.22);border-color:var(--purple-bright);color:#fff}
+
+  /* Hero */
+  header.hero{padding:92px 0 72px;text-align:center;position:relative}
+  .hero-logo-wrap{
+    width:136px;height:136px;margin:0 auto 24px;
+    display:grid;place-items:center;
+  }
+  .hero-logo-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line-gold);
+    background:rgba(208,160,48,.07);
+    color:var(--gold-bright);
+    padding:5px 16px;border-radius:999px;font-size:.84rem;font-weight:600;margin-bottom:22px;
+  }
+  .tag::before{
+    content:"";width:7px;height:7px;border-radius:50%;
+    background:var(--purple-bright);
+    box-shadow:0 0 10px var(--purple-bright);
+  }
+  h1{font-size:clamp(2.25rem,5.6vw,4.1rem);line-height:1.14;margin-bottom:20px;font-weight:800;letter-spacing:-.02em}
+  h1 span{background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:680px;margin:0 auto 34px;color:var(--muted);font-size:1.1rem}
+  .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 28px;border-radius:12px;font-weight:700;font-size:.96rem;
+    transition:.2s;cursor:pointer;
+  }
+  .btn.p{
+    background:var(--gold-grad);color:#0b0907;
+    box-shadow:0 8px 26px rgba(208,160,48,.28);
+  }
+  .btn.p:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(208,160,48,.4)}
+  .btn.s{
+    border:1px solid rgba(112,32,192,.55);
+    background:rgba(112,32,192,.12);
+    color:#efe7ff;
+  }
+  .btn.s:hover{transform:translateY(-2px);border-color:var(--purple-bright);background:rgba(112,32,192,.25)}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:16px;margin-top:58px;
+    background:rgba(19,19,28,.75);
+    border:1px solid var(--line);
+    border-radius:18px;padding:26px 20px;
+  }
+  .stats div{text-align:center;padding:4px 8px}
+  .stats strong{
+    display:block;font-size:1.95rem;font-weight:800;line-height:1.2;
+    background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stats small{color:var(--muted);font-size:.86rem}
+
+  /* Sections */
+  section{padding:74px 0}
+  .sec-head{margin-bottom:36px}
+  h2{
+    font-size:clamp(1.65rem,3vw,2.15rem);font-weight:800;margin-bottom:8px;
+    display:flex;align-items:center;gap:12px;
+  }
+  h2::before{
+    content:"";width:5px;height:26px;border-radius:4px;
+    background:linear-gradient(180deg,var(--gold-bright),var(--purple-bright));
+    display:inline-block;flex-shrink:0;
+  }
+  .sub{color:var(--muted);font-size:1rem}
+
+  /* Cards & Grids */
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;padding:24px;
+    transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .card::after{
+    content:"";position:absolute;inset-inline:0;top:0;height:2px;
+    background:linear-gradient(90deg,var(--gold),var(--purple-bright));
+    opacity:0;transition:.22s;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    background:var(--card-hover);
+    border-color:var(--line-gold);
+    box-shadow:0 14px 36px rgba(0,0,0,.42),0 0 24px rgba(112,32,192,.14);
+  }
+  .card:hover::after{opacity:1}
+  .card h3{margin-bottom:10px;font-size:1.15rem;font-weight:700;color:#fff;padding-inline-end:84px}
+  .skill-card h3{padding-inline-end:0}
+  .card p{color:var(--muted);font-size:.94rem;flex:1}
+
+  .ico{
+    width:46px;height:46px;border-radius:13px;
+    display:grid;place-items:center;font-size:1.35rem;margin-bottom:14px;
+    background:linear-gradient(135deg,rgba(208,160,48,.16),rgba(112,32,192,.2));
+    border:1px solid rgba(208,160,48,.28);
+  }
+  .shot{
+    position:relative;aspect-ratio:16/9;margin:-8px -8px 18px;border-radius:12px;
+    border:1px solid rgba(208,160,48,.24);
+    background:#0d0d14;
+    overflow:hidden;cursor:zoom-in;
+  }
+  .shot img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .35s ease;
+  }
+  .card:hover .shot img{transform:scale(1.04)}
+  .lightbox{
+    position:fixed;inset:0;z-index:50;
+    background:rgba(6,6,10,.92);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{
+    max-width:94vw;max-height:88vh;border-radius:14px;
+    border:1px solid var(--line-gold);
+    box-shadow:0 24px 80px rgba(0,0,0,.75),0 0 40px rgba(112,32,192,.25);
+  }
+  .lightbox-close{
+    position:fixed;top:20px;inset-inline-end:24px;
+    background:rgba(208,160,48,.14);border:1px solid var(--line-gold);
+    color:var(--gold-bright);width:42px;height:42px;border-radius:50%;
+    font-size:1.35rem;cursor:pointer;display:grid;place-items:center;
+  }
+  .card-top{position:relative}
+  .status{
+    position:absolute;top:0;inset-inline-end:0;
+    font-size:.7rem;font-weight:700;letter-spacing:.2px;
+    color:var(--gold-bright);
+    background:rgba(208,160,48,.12);
+    border:1px solid rgba(208,160,48,.4);
+    padding:2px 10px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .status.wip{
+    color:#d8b8ff;
+    background:rgba(112,32,192,.18);
+    border-color:rgba(144,72,232,.48);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .chips b{
+    font-weight:600;font-size:.73rem;padding:4px 10px;border-radius:999px;
+    background:rgba(112,32,192,.16);
+    border:1px solid rgba(144,72,232,.26);
+    color:#dfc8ff;
+  }
+  .chips b.g{
+    background:rgba(208,160,48,.12);
+    border-color:rgba(208,160,48,.32);
+    color:var(--gold-bright);
+  }
+  details.suite-deep{
+    margin-top:16px;
+    border-top:1px solid var(--line);
+    padding-top:12px;
+  }
+  details.suite-deep summary{
+    list-style:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.84rem;font-weight:700;
+    color:var(--gold-bright);
+    padding:6px 12px;border-radius:999px;
+    border:1px solid var(--line-gold);
+    background:rgba(208,160,48,.08);
+    transition:.2s;
+  }
+  details.suite-deep summary::-webkit-details-marker{display:none}
+  details.suite-deep summary:hover{background:rgba(112,32,192,.22);border-color:var(--purple-bright);color:#fff}
+  details.suite-deep summary::after{content:"▾";font-size:.85rem;transition:transform .2s}
+  details.suite-deep[open] summary::after{transform:rotate(180deg)}
+  .deep-body{
+    margin-top:14px;display:grid;gap:12px;
+    background:rgba(10,10,16,.72);
+    border:1px solid rgba(144,72,232,.26);
+    border-radius:12px;padding:14px;
+    font-size:.84rem;color:#d6d2df;
+  }
+  .deep-body h4{color:#fff;font-size:.84rem;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+  .deep-body p{font-size:.82rem;color:var(--muted);line-height:1.55}
+  .deep-cats{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .deep-cats span{
+    font-size:.7rem;padding:2px 8px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);color:#e4e0ef;
+  }
+  .card.featured{
+    grid-column:1 / -1;
+    border-color:var(--line-gold);
+    background:linear-gradient(135deg,rgba(19,19,28,.96),rgba(22,18,34,.92));
+  }
+  @media(min-width:860px){
+    .card.featured .feat-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start}
+    .card.featured .shot{margin:0;height:100%;min-height:240px}
+    .card.featured .deep-body{grid-template-columns:repeat(3,1fr)}
+  }
+
+  /* About box */
+  .about-box{
+    background:linear-gradient(135deg,rgba(19,19,28,.95),rgba(23,18,36,.85));
+    border:1px solid var(--line);
+    border-radius:20px;padding:32px;
+    border-inline-start:4px solid var(--gold);
+  }
+  .about-box p{max-width:780px;color:#d6d2df;font-size:1.03rem}
+
+  /* Process */
+  .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+  .steps .card h3{padding-inline-end:0}
+  .steps .card::before{
+    counter-increment:s;content:"0" counter(s);
+    background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    font-weight:800;font-size:1.75rem;display:block;margin-bottom:8px;line-height:1;
+  }
+
+  /* Contact */
+  .contact-box{
+    text-align:center;
+    background:
+      radial-gradient(ellipse 65% 80% at 50% 0%,rgba(112,32,192,.2),transparent 70%),
+      var(--card);
+    border:1px solid var(--line-gold);
+    border-radius:24px;padding:54px 28px;
+  }
+  .contact-box .sub{margin-bottom:28px}
+  .contact-box h2{justify-content:center}
+  .contact-box h2::before{display:none}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:34px 0;text-align:center;color:var(--muted);font-size:.88rem;
+  }
+  footer strong{color:var(--gold-bright)}
+
+  @media(max-width:720px){
+    nav ul{display:none}
+    header.hero{padding:68px 0 54px}
+    .about-box{padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">
+    <span class="brand-mark"><img src="logo.png" alt="Mr. ALA logo"></span>
+    <span>Mr. ALA</span>
+  </a>
+  <ul>
+    <li><a href="#about" data-en="About" data-ar="نبذة"></a></li>
+    <li><a href="#skills" data-en="Capabilities" data-ar="الخدمات والقدرات"></a></li>
+    <li><a href="#work" data-en="Selected Work" data-ar="أبرز الأعمال"></a></li>
+    <li><a href="#process" data-en="Process" data-ar="آلية العمل"></a></li>
+    <li><a href="#contact" data-en="Contact" data-ar="تواصل"></a></li>
+  </ul>
+  <button class="lang" id="lang">العربية</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="hero-logo-wrap"><img src="logo.png" alt="Mr. ALA"></div>
+  <span class="tag" data-en="100% Saudi · Full-Stack, Desktop & Mobile Systems" data-ar="سعودي 100% · تطوير ويب وسطح مكتب وتطبيقات"></span>
+  <h1 data-en='Engineering <span>bold, production-ready</span> software products' data-ar='أبني منتجات برمجية <span>متكاملة وجاهزة للعمل</span>'></h1>
+  <p data-en="From enterprise SaaS and security-hardened PWAs to native Windows utilities, Android app suites, and creative pipelines — built fast, engineered to last, and bilingual from day one."
+     data-ar="من أنظمة الشركات والمنصات السحابية إلى برامج ويندوز وتطبيقات أندرويد وأدوات الإنتاج الإبداعي — تنفيذ سريع، وجودة عالية، ودعم للعربية والإنجليزية من البداية."></p>
+  <div class="btn-row">
+    <a class="btn p" href="#work" data-en="Explore what I build" data-ar="استكشف أعمالي"></a>
+    <a class="btn s" href="#contact" data-en="Start a project" data-ar="ابدأ مشروعك"></a>
+  </div>
+  <div class="stats">
+    <div><strong>15+</strong><small data-en="Products built & more in progress" data-ar="منتجاً منجزاً والمزيد قيد التطوير"></small></div>
+    <div><strong>44+</strong><small data-en="Satisfied clients" data-ar="عميلاً راضياً"></small></div>
+    <div><strong>4+</strong><small data-en="Platforms (Web · Windows · Android · Linux…)" data-ar="منصات (ويب · ويندوز · أندرويد · لينكس…)"></small></div>
+    <div><strong>🇸🇦 100%</strong><small data-en="Saudi engineered" data-ar="تطوير سعودي 100%"></small></div>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-en="About me" data-ar="نبذة عني"></h2>
+    <p class="sub" data-en="Product architect, builder, and relentless problem solver." data-ar="تخطيط وتطوير الأنظمة وحل التحديات التقنية من البداية للنهاية."></p>
+  </div>
+  <div class="about-box">
+    <p data-en="I design and ship complete software products rather than isolated features. I write detailed system specifications, own the architecture, security, and testing decisions, and use the best modern tooling — including AI — to deliver faster than the competition without cutting corners on quality, reliability, or real business needs. Whether it's a multi-tenant cloud platform, a portable security utility, or a cross-compiled mobile creative suite, I focus on turning ambitious ideas into software people actually love to use."
+       data-ar="أصمّم وأبني منتجات برمجية متكاملة لا مجرد ميزات منفصلة. أضع خطة النظام كاملة، وأتولى قرارات الأمان والاختبار والجودة، وأستخدم أحدث الأدوات — ومنها الذكاء الاصطناعي — لإنجاز المشاريع بسرعة عالية دون التنازل عن الاعتمادية أو احتياجات العمل الفعلية. سواء كان المشروع منصة سحابية للشركات، أو أداة حماية لويندوز، أو حزمة تطبيقات على أندرويد، فهدفي تحويل الأفكار الطموحة إلى برامج عملية وسهلة الاستخدام."></p>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-en="Capabilities" data-ar="الخدمات والقدرات"></h2>
+    <p class="sub" data-en="Cross-disciplinary engineering across the full stack." data-ar="خبرة عملية في تطوير مختلف أنواع الأنظمة والتطبيقات."></p>
+  </div>
+  <div class="grid">
+    <div class="card skill-card"><div class="ico">🏛️</div><h3 data-en="Multi-Tenant Web & SaaS" data-ar="المواقع والمنصات السحابية للشركات"></h3>
+      <p data-en="Production React & Next.js platforms backed by real-time databases, cloud workers, automated E2E/unit testing, and native Arabic RTL + English LTR." data-ar="منصات سريعة ومرتبطة بقواعد بيانات مباشرة، تخدم شركة واحدة أو عدة شركات، مع اختبارات تضمن ثبات النظام ودعم كامل للعربية والإنجليزية."></p>
+      <div class="chips"><b class="g">Next.js</b><b>React</b><b>TypeScript</b><b>Firebase</b><b>Playwright</b></div></div>
+
+    <div class="card skill-card"><div class="ico">🛡️</div><h3 data-en="Security & Anti-Fraud Engineering" data-ar="الأمان ومنع التلاعب"></h3>
+      <p data-en="Hardware-bound single-device locks, biometric authentication, geofencing & IP checks, encrypted quarantine vaults, and ransomware canary monitoring." data-ar="ربط الحساب بجهاز واحد، والدخول بالبصمة أو الوجه، والتحقق من الموقع الجغرافي والشبكة، وحماية الملفات من التهديدات وبرامج الفدية."></p>
+      <div class="chips"><b class="g">WebAuthn</b><b>AES-256-GCM</b><b>Geofencing</b><b>DPAPI</b></div></div>
+
+    <div class="card skill-card"><div class="ico">📊</div><h3 data-en="Enterprise Finance & Compliance" data-ar="الأنظمة المالية والرواتب والفوترة"></h3>
+      <p data-en="End-to-end invoicing, contracts, vouchers, date-driven statutory payroll, end-of-service calculations, letterhead PDF generation, QR codes, and e-invoicing compliance." data-ar="إدارة الفواتير والعقود والسندات، وحساب الرواتب والتأمينات ومكافأة نهاية الخدمة، والطباعة على الورق الرسمي، ورموز QR والفوترة الإلكترونية."></p>
+      <div class="chips"><b class="g">ZATCA Phase-2</b><b>GOSI / EOSB</b><b>PDF & XLSX</b><b>QR</b></div></div>
+
+    <div class="card skill-card"><div class="ico">💻</div><h3 data-en="Desktop & Systems Tooling" data-ar="برامج ويندوز وأدوات سطح المكتب"></h3>
+      <p data-en="Zero-install portable Windows utilities in .NET, custom Chromium-based browsers, high-speed networking engines, and low-level file/DB automation." data-ar="برامج لويندوز تعمل مباشرة بدون تثبيت، ومتصفحات مخصصة، ومحركات تحميل سريعة، وأدوات أتمتة تختصر الوقت وترفع الإنتاجية."></p>
+      <div class="chips"><b class="g">.NET 8 WPF</b><b>Chromium</b><b>Networking</b><b>Windows</b></div></div>
+
+    <div class="card skill-card"><div class="ico">📱</div><h3 data-en="Android Cross-Compilation & PWAs" data-ar="تطبيقات أندرويد وتطبيقات الويب"></h3>
+      <p data-en="Native arm64 Android APK pipelines, self-updating suite launchers, plus offline-first PWAs with service workers, IndexedDB sync queues, and push alerts." data-ar="نقل وبناء تطبيقات قوية للعمل مباشرة على أندرويد مع مشغّل يحدّثها تلقائياً، وتطبيقات ويب تعمل دون اتصال مع إشعارات فورية."></p>
+      <div class="chips"><b class="g">Rust → Android</b><b>arm64-v8a</b><b>Service Worker</b><b>IndexedDB</b></div></div>
+
+    <div class="card skill-card"><div class="ico">🎬</div><h3 data-en="Creative Tech & AI Workflows" data-ar="أدوات المونتاج والذكاء الاصطناعي"></h3>
+      <p data-en="Local LLM orchestration bridges (MCP), procedural cinema LUT generators, color-grading graph decoders, and post-production timeline automation." data-ar="أدوات تربط الذكاء الاصطناعي المحلي بسير عملك، وفلاتر ألوان (LUTs) سينمائية، وأتمتة تسرّع المونتاج وتلوين الفيديو."></p>
+      <div class="chips"><b class="g">Python</b><b>MCP Bridges</b><b>Color Science</b><b>Automation</b></div></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-en="What I've engineered" data-ar="نماذج من أعمالي"></h2>
+    <p class="sub" data-en="Selected flagship systems — kept unnamed by design. Visual previews are stylized mockups using fabricated demo data." data-ar="أبرز الأنظمة والبرامج المنجزة (بدون ذكر أسماء تجارية). المعاينات المرئية نماذج توضيحية ببيانات تجريبية غير حقيقية."></p>
+  </div>
+  <div class="grid">
+
+    <article class="card">
+      <div class="shot"><img src="previews/fin_payroll.jpg" alt="Enterprise financial and payroll platform UI mockup" loading="lazy"></div>
+      <div class="card-top">
+        <span class="status" data-en="Production" data-ar="جاهز للإنتاج"></span>
+        <h3 data-en="Enterprise Financial & Payroll Platform" data-ar="نظام مالي ورواتب متكامل للشركات"></h3>
+      </div>
+      <p data-en="A full-scale multi-tenant financial and HR suite engineered to challenge legacy enterprise giants: automated invoicing, quotations, contracts, vouchers, expenses, equipment, date-driven statutory payroll & end-of-service math, A4 letterhead overlays, and Phase-2 e-invoicing — backed by automated unit and E2E test suites."
+         data-ar="نظام مالي وموارد بشرية متكامل يخدم أكثر من شركة وينافس الأنظمة الكبرى: فواتير، عروض أسعار، عقود، سندات، مصروفات، معدات، حساب الرواتب والتأمينات ومكافأة نهاية الخدمة، وطباعة على الورق الرسمي وفوترة إلكترونية — مدعوم باختبارات آلية تضمن الدقة."></p>
+      <div class="chips"><b class="g">Multi-Tenant SaaS</b><b>E-Invoicing</b><b>Payroll Engine</b><b>E2E Tested</b></div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="previews/attendance_pwa.jpg" alt="Workforce attendance PWA UI mockup" loading="lazy"></div>
+      <div class="card-top">
+        <span class="status" data-en="Production" data-ar="جاهز للإنتاج"></span>
+        <h3 data-en="Anti-Fraud Workforce Attendance PWA" data-ar="تطبيق حضور وانصراف محمي من التلاعب"></h3>
+      </div>
+      <p data-en="A security-first mobile-first PWA featuring native biometric check-in, single-device hardware fingerprinting, geofencing paired with public-IP verification, clock-tamper defense, offline cryptographically signed sync queues, attendance-gated team chat, and instant PDF/CSV executive reports."
+         data-ar="تطبيق حضور وانصراف للجوال والكمبيوتر بحماية عالية: تسجيل بالبصمة أو الوجه، وربط بجهاز واحد للموظف، والتحقق من الموقع الجغرافي والشبكة، ومنع التلاعب بالساعة، والعمل دون إنترنت مع مزامنة تلقائية، ودردشة مرتبطة بالحضور وتقارير فورية."></p>
+      <div class="chips"><b class="g">Biometrics</b><b>Device Binding</b><b>Geofencing</b><b>Offline Sync</b></div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="previews/academy_saas.jpg" alt="Online academy SaaS platform UI mockup" loading="lazy"></div>
+      <div class="card-top">
+        <span class="status" data-en="Production" data-ar="جاهز للإنتاج"></span>
+        <h3 data-en="Multi-Tenant Online Academy SaaS" data-ar="منصة أكاديميات ومعاهد تدريب سحابية"></h3>
+      </div>
+      <p data-en="A modern B2B educational platform powering complete digital academies and training institutes — built for structured courses, cohorts, custom branding per tenant, role-based access, and crisp bilingual Arabic/English experiences on every screen."
+         data-ar="منصة تعليمية جاهزة لتشغيل أكثر من أكاديمية أو معهد: إدارة الدورات والدفعات، وهوية مستقلة لكل جهة، وصلاحيات واضحة للمدربين والطلاب والإدارة، وتجربة سلسة بالعربية والإنجليزية على جميع الأجهزة."></p>
+      <div class="chips"><b class="g">EdTech SaaS</b><b>Multi-Tenant</b><b>RTL / LTR</b><b>Real-Time</b></div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="previews/security_companion.jpg" alt="Portable Windows security companion UI mockup" loading="lazy"></div>
+      <div class="card-top">
+        <span class="status" data-en="Portable" data-ar="نسخة محمولة"></span>
+        <h3 data-en="Portable Windows Security Companion" data-ar="برنامج حماية مساعد لويندوز"></h3>
+      </div>
+      <p data-en="A 100% free, zero-install desktop utility designed to work alongside built-in antivirus protection. Includes live threat-intelligence hash and C2 IP scanning, encrypted quarantine storage, startup/registry/service integrity auditing with baseline diffs, and hidden ransomware decoy canary files."
+         data-ar="أداة مجانية 100% تعمل مباشرة بدون تثبيت وتعزّز حماية جهازك إلى جانب برنامج الحماية الأساسي. تفحص الملفات والروابط المشبوهة، وتعزل الملفات الخطرة بتشفير آمن، وتراقب برامج بدء التشغيل لرصد أي تغييرات، وتضم ملفات تنبيه مبكر ضد برامج الفدية."></p>
+      <div class="chips"><b class="g">.NET 8 WPF</b><b>Threat Intel</b><b>Encrypted Vault</b><b>Ransomware Canary</b></div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="previews/privacy_browser.jpg" alt="Privacy-first modular web browser UI mockup" loading="lazy"></div>
+      <div class="card-top">
+        <span class="status wip" data-en="In Progress" data-ar="قيد التطوير"></span>
+        <h3 data-en="Hardened Privacy-First Web Browser" data-ar="متصفح ويب مخصص للخصوصية والأمان"></h3>
+      </div>
+      <p data-en="A custom Chromium-based browser fork engineered for deeper privacy protections, tighter security controls, and modular multi-active tab workspaces that go far beyond ordinary two-tab split views."
+         data-ar="متصفح مبني على نواة قوية يوفر خصوصية وحماية أعلى، مع مساحة عمل مرنة تتيح تشغيل عدة صفحات نشطة جنباً إلى جنب، بما يتجاوز العرض المقسّم التقليدي."></p>
+      <div class="chips"><b class="g">Chromium Fork</b><b>Hardened Privacy</b><b>Modular Tabs</b></div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="previews/download_manager.jpg" alt="Portable accelerated download manager UI mockup" loading="lazy"></div>
+      <div class="card-top">
+        <span class="status" data-en="v1.0.0" data-ar="الإصدار 1.0.0"></span>
+        <h3 data-en="Accelerated Portable Download Manager" data-ar="برنامج تسريع تحميل الملفات"></h3>
+      </div>
+      <p data-en="A fast, 100% free alternative to paid incumbents — packing full multi-threaded download acceleration plus an embedded speed test that automatically recommends and applies optimal settings for your connection, offered in a true zero-install portable edition."
+         data-ar="بديل سريع ومجاني 100% للبرامج المدفوعة: يسرّع التحميل بتعدد المسارات، ويضم اختبار سرعة مدمجاً يضبط الإعدادات تلقائياً حسب سرعة اتصالك، مع نسخة محمولة تعمل بدون تثبيت."></p>
+      <div class="chips"><b class="g">High-Speed</b><b>Auto-Tune</b><b>Portable</b><b>100% Free</b></div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="previews/media_tv_pwa.jpg" alt="Media and live TV aggregator PWA UI mockup" loading="lazy"></div>
+      <div class="card-top">
+        <span class="status" data-en="Released" data-ar="تم الإطلاق"></span>
+        <h3 data-en="Zero-Setup Media & Live TV Aggregator" data-ar="منصة بث مباشر ووسائط"></h3>
+      </div>
+      <p data-en="A sleek, lightweight Progressive Web App engineered to unify live TV streams and web media in one clean interface — instant launch, zero complex configuration, responsive on desktop and mobile."
+         data-ar="تطبيق ويب خفيف وسريع يجمع البث المباشر والوسائط في واجهة واحدة منظمة — تشغيل فوري بدون إعدادات معقدة، وتوافق كامل مع الجوال وسطح المكتب."></p>
+      <div class="chips"><b class="g">PWA</b><b>Media Hub</b><b>Zero Setup</b></div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="previews/ai_cinema_tools.jpg" alt="Local AI orchestration and cinema color grading tools mockup" loading="lazy"></div>
+      <div class="card-top">
+        <span class="status" data-en="Internal & Pro" data-ar="أدوات احترافية"></span>
+        <h3 data-en="Local AI Bridge & Cinema Post-Production Tools" data-ar="أدوات ذكاء اصطناعي محلي وتلوين سينمائي"></h3>
+      </div>
+      <p data-en="Custom engineering accelerators: a local MCP orchestration bridge that delegates heavy builds to local LLMs, Python decoders/generators for compressed color-grading node graphs, and procedurally generated cinematic LUT packs tuned for Rec.709 and major camera log profiles."
+         data-ar="أدوات احترافية تسرّع الإنجاز: جسر يربط نماذج الذكاء الاصطناعي المحلية لإنجاز المهام الثقيلة، وأدوات مساعدة لتعديل وتوليد إعدادات الألوان، وحزم فلاتر LUT سينمائية مخصصة لمختلف الكاميرات."></p>
+      <div class="chips"><b class="g">MCP Bridge</b><b>Local LLMs</b><b>Python</b><b>Color Science</b></div>
+    </article>
+
+    <article class="card featured">
+      <div class="feat-layout">
+        <div class="shot"><img src="previews/android_creative.jpg" alt="Android tablet creative suite launcher UI mockup" loading="lazy"></div>
+        <div>
+          <div class="card-top">
+            <span class="status" data-en="47+ Apps · Native Port" data-ar="+47 تطبيقاً · بناء أصلي"></span>
+            <h3 data-en="Native Creative Suite for Android Tablets" data-ar="حزمة برامج احترافية لأجهزة أندرويد اللوحية"></h3>
+          </div>
+          <p data-en="Not a web wrapper — a full cross-compilation pipeline porting dozens of PC-grade, pure-Rust creative and productivity applications cleanly into native arm64 Android APKs, paired with a zero-account self-updating launcher hub. Engineered specifically for high-refresh tablet workflows, stylus precision, offline local-first storage, and one-tap updates."
+             data-ar="ليست مجرد صفحات ويب مغلّفة — بل مشروع نقل متكامل يحوّل عشرات برامج التصميم والمونتاج والإنتاجية من الحاسوب إلى تطبيقات أندرويد أصلية، مع مشغّل يحدّثها بنقرة واحدة بدون حسابات أو اشتراكات. مصمّمة لتعمل بسلاسة على الشاشات السريعة ومع القلم ودون الحاجة للإنترنت."></p>
+          <div class="chips"><b class="g">Rust → arm64-v8a</b><b>120Hz Tablet</b><b>Hybrid Video Pipeline</b><b>Self-Updating Hub</b><b>Local-First</b></div>
+        </div>
+      </div>
+      <details class="suite-deep">
+        <summary data-en="Expand full engineering breakdown" data-ar="عرض التفاصيل الكاملة"></summary>
+        <div class="deep-body">
+          <div>
+            <h4 data-en="⚙️ Native Porting & Hardware" data-ar="⚙️ التشغيل الأصلي ودعم العتاد"></h4>
+            <p data-en="Cross-compiled desktop-grade Rust engines to native arm64-v8a APKs with 120Hz display tuning, active stylus pressure/tilt + palm rejection, SAF/external SSD file access, and hybrid hardware-accelerated video encoding/decoding."
+               data-ar="تحويل محركات البرامج المكتبية للعمل مباشرة على أندرويد (arm64) بأعلى كفاءة، مع دعم شاشات 120Hz، وضغط وميلان القلم ورفض لمسة راحة اليد، وفتح الملفات من الأقراص الخارجية، وتسريع معالجة الفيديو."></p>
+          </div>
+          <div>
+            <h4 data-en="📦 Zero-Account Distribution Hub" data-ar="📦 مشغّل واحد يجمع التطبيقات"></h4>
+            <p data-en="Custom self-updating launcher tracking direct upstream releases with bilingual changelogs, version diffs, and one-tap install/update for all 47+ apps — zero accounts, zero subscriptions, zero telemetry."
+               data-ar="مشغّل يتابع التحديثات تلقائياً ويعرض تفاصيل الجديد بالعربية والإنجليزية، ويثبّت ويحدّث أكثر من 47 تطبيقاً بنقرة واحدة — دون تسجيل دخول أو اشتراكات أو تتبع."></p>
+          </div>
+          <div>
+            <h4 data-en="🗂️ Desktop Categories Replaced" data-ar="🗂️ فئات البرامج المتوفرة في الحزمة"></h4>
+            <p data-en="Spans full creative, office, and engineering workflows offline:" data-ar="تغطي أبرز برامج التصميم والعمل المكتبي دون اتصال:"></p>
+            <div class="deep-cats">
+              <span data-en="Raster & Photo" data-ar="تعديل الصور"></span>
+              <span data-en="Vector Graphics" data-ar="الرسوم والشعارات"></span>
+              <span data-en="Video & NLE" data-ar="مونتاج الفيديو"></span>
+              <span data-en="RAW Processing" data-ar="تحرير صور RAW"></span>
+              <span data-en="Motion & VFX" data-ar="الموشن جرافيك"></span>
+              <span data-en="Page Layout" data-ar="تصميم الكتب والمجلات"></span>
+              <span data-en="PDF & Docs" data-ar="تحرير PDF"></span>
+              <span data-en="UI / Canvas" data-ar="تصميم الواجهات"></span>
+              <span data-en="Pixel Art" data-ar="رسم البكسل"></span>
+              <span data-en="3D CAD & Cloth" data-ar="تصميم 3D وخامات"></span>
+              <span data-en="Office Suite" data-ar="برامج أوفيس"></span>
+              <span data-en="Code & Markdown" data-ar="البرمجة والكتابة"></span>
+            </div>
+          </div>
+        </div>
+      </details>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-en="How I work" data-ar="آلية العمل"></h2>
+    <p class="sub" data-en="A disciplined, repeatable path from idea to shipped product." data-ar="خطوات واضحة ومنظمة من الفكرة حتى استلام المشروع جاهزاً."></p>
+  </div>
+  <div class="steps">
+    <div class="card"><h3 data-en="Specify" data-ar="تحديد المتطلبات"></h3><p data-en="Clear architecture specs covering modules, roles, edge cases, and security boundaries before writing a line of code." data-ar="نفهم احتياجك بدقة ونحدد الميزات والصلاحيات والتفاصيل المهمة قبل بدء التنفيذ."></p></div>
+    <div class="card"><h3 data-en="Architect" data-ar="تصميم الأساس"></h3><p data-en="Right-sized stack, multi-tenant data models, strict access rules, and performance budgets from day one." data-ar="اختيار التقنيات الأنسب وبناء قاعدة البيانات والحماية لضمان السرعة والأمان."></p></div>
+    <div class="card"><h3 data-en="Build & Verify" data-ar="التنفيذ والاختبار"></h3><p data-en="Rapid iterative execution with modern tooling — backed by real automated tests, reviews, and audits owned by me." data-ar="تنفيذ سريع مع متابعة مستمرة، ومراجعة واختبار كل جزء بدقة قبل التسليم."></p></div>
+    <div class="card"><h3 data-en="Ship & Evolve" data-ar="الإطلاق والتطوير المستمر"></h3><p data-en="Hardened deployments with built-in auto-updates and feedback-driven fixes on supported projects — keeping your software fast, patched, and growing after launch." data-ar="إطلاق آمن مع تحديثات تلقائية ومعالجة سريعة للملاحظات والأخطاء في المشاريع المدعومة — ليبقى النظام محدّثاً ومستقراً بعد الإطلاق."></p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact-box">
+    <h2 data-en="Let's build something extraordinary" data-ar="هل لديك مشروع؟ لنبدأ تنفيذه"></h2>
+    <p class="sub" data-en="Have an ambitious system, app, or tool in mind? Let's turn it into reality." data-ar="سواء كان موقعاً أو تطبيقاً أو برنامجاً مخصصاً — تواصل معي لمناقشة التفاصيل."></p>
+    <div class="btn-row">
+      <a class="btn p" href="mailto:mrala@duck.com">mrala@duck.com</a>
+      <a class="btn s" href="https://wa.me/966534049462" target="_blank" rel="noopener noreferrer"><span data-en="WhatsApp" data-ar="واتساب"></span> · <span dir="ltr">+966 53 404 9462</span></a>
+      <a class="btn s" href="https://github.com/Mr-ALA" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© <span id="y"></span> <strong>Mr. ALA</strong> · <span data-en="Engineered in Saudi Arabia" data-ar="تصميم وتطوير سعودي"></span></footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+  const html=document.documentElement,btn=document.getElementById('lang');
+  function set(l){
+    html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
+    document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset[l]);
+    btn.textContent=l==='ar'?'English':'العربية';
+    localStorage.setItem('lang',l);
+  }
+  btn.onclick=()=>set(html.lang==='ar'?'en':'ar');
+  set('en');
+  document.getElementById('y').textContent=new Date().getFullYear();
+
+  const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+  document.querySelectorAll('.shot img').forEach(img=>{
+    img.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open');lb.setAttribute('aria-hidden','false');});
+  });
+  function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbImg.src='';}
+  lb.addEventListener('click',closeLb);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+</script>
+</body>
+</html>
