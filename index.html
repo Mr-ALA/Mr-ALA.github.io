@@ -70,7 +70,13 @@
   .lang:hover{border-color:var(--gold);color:var(--gold-hi)}
 
   /* Hero */
-  header.hero{padding:84px 0 64px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  header.hero{
+    min-height:calc(100svh - 68px);
+    padding:64px 0 42px;
+    border-bottom:1px solid var(--line);
+    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;
+  }
   .hero-grid{
     display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);
     gap:48px;align-items:center;
@@ -303,6 +309,38 @@
   .contact-actions .btn span.arrow{font-family:var(--font-mono);font-size:.85rem;opacity:.75}
   html[lang="ar"] .contact-actions .btn span.arrow{display:inline-block;transform:scaleX(-1)}
 
+  /* Scroll reveal & accent arrow */
+  .scroll-cue{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;
+    margin:34px auto 0;
+    border-radius:999px;
+    border:1px solid rgba(208,160,48,.34);
+    color:var(--gold-hi);
+    background:rgba(208,160,48,.05);
+    transition:border-color .2s,background .2s,color .2s;
+    animation:cueDrift 2.6s ease-in-out infinite;
+  }
+  .scroll-cue:hover{border-color:var(--gold-hi);background:rgba(208,160,48,.14);color:#fff}
+  .scroll-cue svg{width:17px;height:17px;display:block}
+  .cue-wrap{display:flex;justify-content:center;margin-top:44px}
+  .cue-wrap .scroll-cue{margin:0}
+  @keyframes cueDrift{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(5px)}
+  }
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);
+    will-change:opacity,transform;
+  }
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .scroll-cue{animation:none}
+  }
+
   /* Footer */
   footer{
     border-top:1px solid var(--line);
@@ -411,9 +449,12 @@
     <div class="stat"><strong>4+</strong><small data-en="Platforms (Web · Windows · Android · Linux…)" data-ar="منصات (ويب · ويندوز · أندرويد · لينكس…)"></small></div>
     <div class="stat"><strong>100%</strong><small data-en="Saudi engineered" data-ar="تطوير سعودي"></small></div>
   </div>
+  <div class="cue-wrap">
+    <a class="scroll-cue" href="#about" aria-label="Scroll to About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
 </div></header>
 
-<section id="about"><div class="wrap">
+<section id="about" class="reveal"><div class="wrap">
   <div class="about-grid">
     <div class="about-meta">
       <div><strong data-en="Based in" data-ar="المقر"></strong><span data-en="Saudi Arabia · Remote worldwide" data-ar="المملكة العربية السعودية · عن بُعد"></span></div>
@@ -431,9 +472,12 @@
          data-ar="ساعدتني تجربتي على مدى سنوات في مجالات متنوعة — وكثير منها ضمن أدوار قيادية وإدارية — على النظر إلى البرمجيات من زاوية عملية. تعلّمت أن التركيز الحقيقي يكون على سير العمل، والاعتمادية، والنتيجة الفعلية للمستفيد، لا على الكود وحده. وإلى جانب ذلك، أستخدم أحدث الأدوات — ومنها الذكاء الاصطناعي — لإنجاز المشاريع بسرعة، مع بقاء القرار المعماري والمراجعة وضمان الجودة تحت إشرافي المباشر."></p>
     </div>
   </div>
+  <div class="cue-wrap">
+    <a class="scroll-cue" href="#skills" aria-label="Scroll to Capabilities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
+<section id="skills" class="reveal"><div class="wrap">
   <div class="sec-head">
     <div>
       <span class="sec-label" data-en="02 — Capabilities" data-ar="02 — القدرات"></span>
@@ -485,9 +529,12 @@
       <div class="cap-tags">Python / MCP Bridges / Local LLMs / .cube LUTs</div>
     </div>
   </div>
+  <div class="cue-wrap">
+    <a class="scroll-cue" href="#work" aria-label="Scroll to Selected Work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
 </div></section>
 
-<section id="work"><div class="wrap">
+<section id="work" class="reveal"><div class="wrap">
   <div class="sec-head">
     <div>
       <span class="sec-label" data-en="03 — Selected Work" data-ar="03 — نماذج من الأعمال"></span>
@@ -666,9 +713,12 @@
     </article>
 
   </div>
+  <div class="cue-wrap">
+    <a class="scroll-cue" href="#process" aria-label="Scroll to Process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
 </div></section>
 
-<section id="process"><div class="wrap">
+<section id="process" class="reveal"><div class="wrap">
   <div class="sec-head">
     <div>
       <span class="sec-label" data-en="04 — Process" data-ar="04 — آلية العمل"></span>
@@ -714,9 +764,12 @@
       <span data-en="Ongoing Support" data-ar="دعم مستمر"></span>
     </div>
   </div>
+  <div class="cue-wrap">
+    <a class="scroll-cue" href="#contact" aria-label="Scroll to Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
 </div></section>
 
-<section id="contact"><div class="wrap">
+<section id="contact" class="reveal"><div class="wrap">
   <div class="contact-grid">
     <div>
       <span class="sec-label" data-en="05 — Contact" data-ar="05 — تواصل"></span>
@@ -767,6 +820,18 @@
   function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbImg.src='';}
   lb.addEventListener('click',closeLb);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
+  const reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:0.04,rootMargin:'0px 0px -4% 0px'});
+    reveals.forEach(el=>io.observe(el));
+  }else{
+    reveals.forEach(el=>el.classList.add('in'));
+  }
 </script>
 </body>
 </html>
