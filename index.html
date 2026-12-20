@@ -70,7 +70,7 @@
   .lang:hover{border-color:var(--gold);color:var(--gold-hi)}
 
   /* Hero */
-  header.hero{padding:84px 0 64px;border-bottom:1px solid var(--line)}
+  header.hero{padding:84px 0 64px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
   .hero-grid{
     display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);
     gap:48px;align-items:center;
@@ -339,11 +339,23 @@
   @media(max-width:720px){
     .wrap{padding:0 18px}
     nav ul{display:none}
-    header.hero{padding:52px 0 44px}
-    .hero-grid{grid-template-columns:1fr;gap:28px}
-    .hero-mark{justify-content:flex-start;order:-1}
-    .hero-mark img{width:88px}
-    .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:44px}
+    header.hero{
+      padding:48px 0 42px;
+      background-image:radial-gradient(rgba(208,160,48,.07) 1px,transparent 1px);
+      background-size:22px 22px;
+    }
+    header.hero .wrap{position:relative;z-index:1}
+    .hero-grid{grid-template-columns:1fr;gap:0;position:relative}
+    .hero-copy{position:relative;z-index:2}
+    .hero-mark{
+      position:absolute;
+      top:-20px;inset-inline-end:-48px;
+      z-index:1;
+      opacity:.09;
+      pointer-events:none;user-select:none;
+    }
+    .hero-mark img{width:240px;filter:none}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:44px;background:rgba(10,10,12,.82)}
     .stat{padding:18px 14px;border-bottom:1px solid var(--line)}
     .stat:nth-child(2n){border-inline-end:0}
     .stat:nth-last-child(-n+2){border-bottom:0}
