@@ -138,7 +138,7 @@
   .stat small{display:block;color:var(--muted);font-size:.86rem;line-height:1.45}
 
   /* Sections */
-  section{padding:84px 0;border-bottom:1px solid var(--line)}
+  section{padding:84px 0;border-bottom:1px solid var(--line);scroll-margin-top:68px}
   section:last-of-type{border-bottom:0}
   .sec-head{
     display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
@@ -323,7 +323,14 @@
   }
   .scroll-cue:hover{border-color:var(--gold-hi);background:rgba(208,160,48,.14);color:#fff}
   .scroll-cue svg{width:17px;height:17px;display:block}
-  .cue-wrap{display:flex;justify-content:center;margin-top:44px}
+  .cue-wrap{
+    display:flex;justify-content:center;
+    margin-top:44px;max-height:60px;opacity:1;overflow:hidden;
+    transition:opacity .35s ease,max-height .45s ease,margin-top .45s ease;
+  }
+  .cue-wrap.dismissed{
+    opacity:0;max-height:0;margin-top:0;pointer-events:none;
+  }
   .cue-wrap .scroll-cue{margin:0}
   @keyframes cueDrift{
     0%,100%{transform:translateY(0)}
@@ -373,6 +380,7 @@
     .feat-layout{grid-template-columns:1fr}
     .card.featured .shot{border-inline-end:0;border-bottom:1px solid var(--line)}
     .about-grid,.contact-grid{grid-template-columns:1fr}
+    .about-meta{order:2}
   }
   @media(max-width:720px){
     .wrap{padding:0 18px}
@@ -825,7 +833,15 @@
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(entries=>{
       entries.forEach(en=>{
-        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          const prev=en.target.previousElementSibling;
+          if(prev){
+            const cue=prev.querySelector('.cue-wrap');
+            if(cue)cue.classList.add('dismissed');
+          }
+          io.unobserve(en.target);
+        }
       });
     },{threshold:0.04,rootMargin:'0px 0px -4% 0px'});
     reveals.forEach(el=>io.observe(el));
