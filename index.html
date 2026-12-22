@@ -372,6 +372,75 @@
     font-size:1.3rem;cursor:pointer;display:grid;place-items:center;
   }
 
+  /* Print / PDF Deck */
+  @media print{
+    @page{size:A4 landscape;margin:0}
+    *,*::before,*::after{
+      -webkit-print-color-adjust:exact !important;
+      print-color-adjust:exact !important;
+      animation:none !important;
+      transition:none !important;
+    }
+    html,body{background:#0a0a0c !important;color:#f3f2ef !important;width:100% !important;margin:0 !important;padding:0 !important}
+    body{font-size:13px !important}
+    nav,.cue-wrap,.lightbox{display:none !important}
+    .reveal{opacity:1 !important;transform:none !important}
+    .wrap{max-width:100% !important;padding:0 34px !important}
+
+    header.hero{
+      height:210mm !important;min-height:0 !important;
+      padding:36px 0 !important;border-bottom:0 !important;
+      display:flex !important;flex-direction:column !important;justify-content:center !important;
+      background:#0a0a0c !important;
+      page-break-after:always;break-after:page;
+    }
+    .hero-grid{grid-template-columns:1.45fr .55fr !important;gap:36px !important}
+    .hero-mark{position:static !important;transform:none !important;width:auto !important;opacity:1 !important;justify-content:flex-end !important}
+    .hero-mark img{width:170px !important}
+    .stats{grid-template-columns:repeat(4,1fr) !important;margin-top:40px !important}
+    .stat{padding:16px 14px !important;border-bottom:0 !important;border-inline-end:1px solid #23232b !important}
+    .stat:last-child{border-inline-end:0 !important}
+
+    section{
+      padding:28px 0 24px !important;
+      border-bottom:0 !important;
+      background:#0a0a0c !important;
+      page-break-before:always;break-before:page;
+    }
+    #about,#skills,#process,#contact{
+      height:210mm !important;min-height:0 !important;
+      display:flex !important;flex-direction:column !important;justify-content:center !important;
+      page-break-inside:avoid;break-inside:avoid;
+    }
+    .about-grid{grid-template-columns:250px 1fr !important;gap:36px !important}
+    .sec-head{margin-bottom:24px !important}
+    .cap-grid{grid-template-columns:repeat(3,1fr) !important}
+    .cap{padding:18px 18px !important}
+    .cap-ico{margin-bottom:10px !important}
+    .cap p{font-size:.82rem !important;line-height:1.5 !important;margin-bottom:10px !important}
+
+    #work{min-height:0 !important;padding:20px 0 !important}
+    .grid{grid-template-columns:repeat(3,1fr) !important;gap:14px !important}
+    .card{page-break-inside:avoid;break-inside:avoid;margin-top:24px !important}
+    .card-body{padding:14px 16px !important}
+    .card-top{flex-direction:row-reverse !important;margin-bottom:6px !important}
+    .card-top h3{font-size:.94rem !important}
+    .card-body p{font-size:.78rem !important;line-height:1.48 !important}
+    .chips{margin-top:10px !important;padding-top:8px !important;gap:4px !important}
+    .chips b{font-size:.63rem !important;padding:2px 6px !important}
+    .repo-btn{margin-top:8px !important;padding:5px 10px !important;font-size:.72rem !important}
+
+    .card.featured{page-break-before:always;break-before:page;margin-top:20px !important}
+    .feat-layout{grid-template-columns:1.08fr 1fr !important}
+    .card.featured .shot{border-inline-end:1px solid #23232b !important;border-bottom:0 !important}
+    .deep-body{grid-template-columns:repeat(3,1fr) !important}
+
+    .steps{grid-template-columns:repeat(4,1fr) !important;gap:16px !important}
+    .evolve-bar{margin-top:24px !important;padding:16px 20px !important}
+    .contact-grid{grid-template-columns:1.2fr .8fr !important;gap:32px !important}
+    footer{border-top:1px solid #23232b;padding:18px 0 0;margin-top:44px;background:#0a0a0c !important}
+  }
+
   /* Responsive */
   @media(max-width:960px){
     .grid,.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -467,6 +536,7 @@
     <div class="about-meta">
       <div><strong data-en="Based in" data-ar="المقر"></strong><span data-en="Saudi Arabia · Remote worldwide" data-ar="المملكة العربية السعودية · عن بُعد"></span></div>
       <div><strong data-en="Background" data-ar="الخلفية المهنية"></strong><span data-en="Senior & managerial roles" data-ar="أدوار قيادية وإدارية"></span></div>
+      <div><strong data-en="Licensed" data-ar="وثيقة عمل حر"></strong><span data-en="MHRSD · Business Analysis – Development (FL-259730078) · Data Analysis (FL-295647356)" data-ar="وزارة الموارد البشرية · تحليل الأعمال – التطوير (FL-259730078) · تحليل البيانات (FL-295647356)"></span></div>
       <div><strong data-en="Languages" data-ar="اللغات"></strong><span data-en="Arabic (RTL) & English (LTR)" data-ar="العربية (RTL) والإنجليزية (LTR)"></span></div>
       <div><strong data-en="Focus" data-ar="التركيز"></strong><span data-en="Full systems, security & speed" data-ar="أنظمة متكاملة، أمان، وسرعة إنجاز"></span></div>
     </div>
@@ -800,7 +870,7 @@
 </div></section>
 
 <footer><div class="wrap">
-  <span>© <span id="y"></span> <strong data-en="Mr. ALA" data-ar="مستر علاء"></strong></span>
+  <span>© <span id="y"></span> <strong data-en="Mr. ALA" data-ar="مستر علاء"></strong> · <span data-en="Certified Saudi Freelancer" data-ar="ممارس حر معتمد"></span></span>
   <span data-en="Engineered in Saudi Arabia" data-ar="تصميم وتطوير سعودي"></span>
 </div></footer>
 
@@ -818,7 +888,8 @@
     localStorage.setItem('lang',l);
   }
   btn.onclick=()=>set(html.lang==='ar'?'en':'ar');
-  set('en');
+  const params=new URLSearchParams(location.search);
+  set(params.get('lang')==='ar'?'ar':'en');
   document.getElementById('y').textContent=new Date().getFullYear();
 
   const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
