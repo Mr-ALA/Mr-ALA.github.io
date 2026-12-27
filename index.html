@@ -372,6 +372,108 @@
     font-size:1.3rem;cursor:pointer;display:grid;place-items:center;
   }
 
+  /* Booking modal */
+  .bk-modal{
+    position:fixed;inset:0;z-index:60;
+    background:rgba(6,6,8,.86);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:18px;
+    overflow-y:auto;
+  }
+  .bk-modal.open{display:flex}
+  .bk-dialog{
+    width:100%;max-width:520px;
+    background:var(--surface);
+    border:1px solid var(--line-strong);
+    border-radius:var(--r);
+    padding:26px 26px 24px;
+    position:relative;
+    margin:auto;
+  }
+  .bk-close{
+    position:absolute;top:16px;inset-inline-end:16px;
+    background:transparent;border:1px solid var(--line-strong);
+    color:var(--muted);width:34px;height:34px;border-radius:7px;
+    font-size:1.25rem;line-height:1;cursor:pointer;display:grid;place-items:center;
+    transition:border-color .15s,color .15s;
+  }
+  .bk-close:hover{border-color:var(--gold);color:#fff}
+  .bk-eyebrow{
+    font-family:var(--font-mono);font-size:.69rem;color:var(--gold-hi);
+    text-transform:uppercase;margin-bottom:6px;padding-inline-end:44px;
+  }
+  html[lang="ar"] .bk-eyebrow{font-family:var(--font-ar);text-transform:none;font-size:.78rem}
+  .bk-dialog h3{font-size:1.32rem;font-weight:700;color:#fff;margin-bottom:18px;padding-inline-end:44px}
+  .bk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bk-field{margin-bottom:13px}
+  .bk-field label{
+    display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:5px;
+  }
+  .bk-input{
+    width:100%;background:var(--bg);color:var(--text);
+    border:1px solid var(--line-strong);border-radius:7px;
+    padding:9px 11px;font:inherit;font-size:.89rem;
+    outline:none;transition:border-color .15s;
+  }
+  .bk-input:focus{border-color:var(--gold)}
+  textarea.bk-input{resize:vertical;min-height:60px}
+  .bk-hint{display:block;font-size:.72rem;color:var(--faint);margin-top:4px}
+  .bk-slots{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
+    min-height:38px;
+  }
+  .bk-slot{
+    background:var(--bg);border:1px solid var(--line-strong);color:var(--text);
+    border-radius:6px;padding:8px 4px;font-family:var(--font-mono);font-size:.76rem;
+    cursor:pointer;transition:border-color .15s,background .15s,color .15s;
+    text-align:center;
+  }
+  html[lang="ar"] .bk-slot{font-family:var(--font-ar);font-size:.78rem}
+  .bk-slot:hover:not(:disabled){border-color:var(--gold);color:var(--gold-hi)}
+  .bk-slot.active{background:var(--gold);border-color:var(--gold);color:#0b0a07;font-weight:700}
+  .bk-slot:disabled{
+    opacity:.35;text-decoration:line-through;cursor:not-allowed;
+    border-color:var(--line);
+  }
+  .bk-slots-msg{grid-column:1 / -1;font-size:.82rem;color:var(--muted);padding:8px 0}
+  .hp-field{
+    position:absolute;left:-9999px;top:auto;width:1px;height:1px;
+    opacity:0;pointer-events:none;overflow:hidden;
+  }
+  .bk-msg{
+    display:none;margin-bottom:12px;padding:10px 12px;border-radius:7px;
+    font-size:.83rem;line-height:1.5;border:1px solid var(--line-strong);
+    background:var(--surface-2);color:#e4e3ea;
+  }
+  .bk-msg.show{display:block}
+  .bk-msg.err{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.08);color:#fecaca}
+  .bk-fallback{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .bk-fallback a{
+    font-size:.78rem;font-weight:600;color:var(--gold-hi);
+    border:1px solid rgba(208,160,48,.4);padding:5px 10px;border-radius:6px;
+  }
+  .bk-fallback a:hover{background:rgba(208,160,48,.12)}
+  .bk-submit{width:100%;margin-top:4px;padding:12px 18px}
+  .bk-submit:disabled{opacity:.55;cursor:not-allowed}
+  .bk-success{display:none;text-align:start}
+  .bk-success.show{display:block}
+  .bk-success-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--font-mono);font-size:.72rem;color:#86efac;
+    border:1px solid rgba(134,239,172,.35);background:rgba(34,197,94,.08);
+    padding:4px 10px;border-radius:5px;margin-bottom:14px;
+  }
+  html[lang="ar"] .bk-success-badge{font-family:var(--font-ar);font-size:.78rem}
+  .bk-summary{
+    background:var(--bg);border:1px solid var(--line);border-radius:8px;
+    padding:14px 16px;margin-bottom:16px;font-size:.89rem;color:#d8d7df;
+  }
+  .bk-summary strong{color:#fff}
+  @media(max-width:540px){
+    .bk-dialog{padding:22px 18px 20px}
+    .bk-row{grid-template-columns:1fr;gap:0}
+    .bk-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+
   /* Print / PDF Deck */
   @media print{
     @page{size:A4 landscape;margin:0}
@@ -383,7 +485,7 @@
     }
     html,body{background:#0a0a0c !important;color:#f3f2ef !important;width:100% !important;margin:0 !important;padding:0 !important}
     body{font-size:13px !important}
-    nav,.cue-wrap,.lightbox{display:none !important}
+    nav,.cue-wrap,.lightbox,.bk-modal{display:none !important}
     .reveal{opacity:1 !important;transform:none !important}
     .wrap{max-width:100% !important;padding:0 34px !important}
 
@@ -512,6 +614,7 @@
          data-ar="أصمّم وأبني المنصات السحابية، والأنظمة المالية، وبرامج ويندوز، وتطبيقات أندرويد، وأدوات الإنتاج الفني. تنفيذ سريع، وبنية نظيفة، ودعم للعربية والإنجليزية من البداية."></p>
       <div class="btn-row">
         <a class="btn p" href="#work" data-en="See selected work" data-ar="استعراض الأعمال"></a>
+        <button type="button" class="btn s" data-open-booking><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-en="Schedule a Meeting" data-ar="احجز اجتماعاً"></span></button>
         <a class="btn s" href="#contact" data-en="Get in touch" data-ar="تواصل معي"></a>
       </div>
     </div>
@@ -856,7 +959,11 @@
          data-ar="سواء كان نظام شركة أو موقعاً أو تطبيقاً أو برنامجاً مخصصاً — أرسل نبذة بسيطة ونبدأ بمناقشة التفاصيل."></p>
     </div>
     <div class="contact-actions">
-      <a class="btn p" href="mailto:mrala@duck.com"><span class="lbl">mrala@duck.com</span><span class="arrow">→</span></a>
+      <button type="button" class="btn p" data-open-booking>
+        <span class="lbl"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-en="Schedule a Meeting" data-ar="احجز اجتماعاً"></span></span>
+        <span class="arrow">→</span>
+      </button>
+      <a class="btn s" href="mailto:mrala@duck.com"><span class="lbl">mrala@duck.com</span><span class="arrow">→</span></a>
       <a class="btn s" href="https://wa.me/966534049462" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
         <span class="lbl"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.94 11.94 0 0 0 5.85 1.49h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.4ZM12.06 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.69.97.98-3.6-.23-.37a9.89 9.89 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.92 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg><span dir="ltr">+966 53 404 9462</span></span>
         <span class="arrow">→</span>
@@ -879,13 +986,85 @@
   <img id="lbImg" src="" alt="">
 </div>
 
+<div class="bk-modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bkTitle" aria-hidden="true">
+  <div class="bk-dialog">
+    <button type="button" class="bk-close" id="bkClose" aria-label="Close">×</button>
+    <div class="bk-eyebrow" data-en="Online · Google Meet · 45 min (KSA UTC+3)" data-ar="أونلاين · Google Meet · 45 دقيقة (توقيت السعودية)"></div>
+    <h3 id="bkTitle" data-en="Schedule a Meeting" data-ar="احجز اجتماعاً"></h3>
+
+    <form id="bkForm" novalidate>
+      <div class="bk-field">
+        <label for="bkDate" data-en="Date (Sun – Thu)" data-ar="التاريخ (الأحد – الخميس)"></label>
+        <select id="bkDate" class="bk-input" required></select>
+      </div>
+
+      <div class="bk-field">
+        <label data-en="Available Time (KSA · 45 min)" data-ar="الوقت المتاح (بتوقيت السعودية · 45 دقيقة)"></label>
+        <div class="bk-slots" id="bkSlots"></div>
+      </div>
+
+      <div class="bk-row">
+        <div class="bk-field">
+          <label for="bkName" data-en="Name" data-ar="الاسم"></label>
+          <input id="bkName" type="text" class="bk-input" maxlength="80" required>
+        </div>
+        <div class="bk-field">
+          <label for="bkEmail" data-en="Email" data-ar="البريد الإلكتروني"></label>
+          <input id="bkEmail" type="email" class="bk-input" maxlength="160" required>
+          <span class="bk-hint" data-en="Google Meet invite sent here" data-ar="يُرسل رابط Google Meet هنا"></span>
+        </div>
+      </div>
+
+      <div class="bk-field">
+        <label for="bkTopic" data-en="Topic" data-ar="موضوع الاجتماع"></label>
+        <select id="bkTopic" class="bk-input" required>
+          <option value="Financial & Payroll" data-en="Financial & Payroll" data-ar="النظام المالي والرواتب"></option>
+          <option value="Attendance App" data-en="Attendance App" data-ar="تطبيق الحضور والانصراف"></option>
+          <option value="Online Academy" data-en="Online Academy" data-ar="منصة الأكاديمية الإلكترونية"></option>
+          <option value="Custom Web / App" data-en="Custom Web / App" data-ar="موقع أو تطبيق مخصص"></option>
+          <option value="Desktop / Android" data-en="Desktop / Android" data-ar="برامج ويندوز / أندرويد"></option>
+          <option value="Other" data-en="Other" data-ar="أخرى"></option>
+        </select>
+      </div>
+
+      <div class="bk-field">
+        <label for="bkNotes" data-en="Short note (optional)" data-ar="ملاحظة مختصرة (اختياري)"></label>
+        <textarea id="bkNotes" class="bk-input" rows="2" maxlength="500"></textarea>
+      </div>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="bkTrap">Website</label>
+        <input type="text" name="company_website" id="bkTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+
+      <div class="bk-msg" id="bkMsg" role="alert"></div>
+
+      <button type="submit" class="btn p bk-submit" id="bkSubmit" data-en="Confirm Google Meet" data-ar="تأكيد حجز Google Meet"></button>
+    </form>
+
+    <div class="bk-success" id="bkSuccess">
+      <div class="bk-success-badge" data-en="Confirmed · Invites sent" data-ar="تم التأكيد · تم إرسال الدعوات"></div>
+      <div class="bk-summary" id="bkSummary"></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-bottom:16px"
+         data-en="Calendar invites with the Google Meet link have been sent to both you and Mr. ALA."
+         data-ar="تم إرسال دعوات التقويم مع رابط Google Meet إلى بريدك وبريد مستر علاء."></p>
+      <div class="btn-row">
+        <a class="btn p" id="bkMeetLink" href="#" target="_blank" rel="noopener noreferrer" data-en="Join Google Meet" data-ar="فتح Google Meet"></a>
+        <button type="button" class="btn s" id="bkDone" data-en="Done" data-ar="تم"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
+  const API_BASE='https://mrala-booking.mrala.workers.dev';
   const html=document.documentElement,btn=document.getElementById('lang');
   function set(l){
     html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
     document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset[l]);
     btn.textContent=l==='ar'?'English':'العربية';
     localStorage.setItem('lang',l);
+    if(typeof refreshBookingLocale==='function')refreshBookingLocale();
   }
   btn.onclick=()=>set(html.lang==='ar'?'en':'ar');
   const params=new URLSearchParams(location.search);
@@ -898,7 +1077,209 @@
   });
   function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbImg.src='';}
   lb.addEventListener('click',closeLb);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
+  const bkModal=document.getElementById('bookingModal');
+  const bkForm=document.getElementById('bkForm');
+  const bkSuccess=document.getElementById('bkSuccess');
+  const bkDate=document.getElementById('bkDate');
+  const bkSlots=document.getElementById('bkSlots');
+  const bkMsg=document.getElementById('bkMsg');
+  const bkSubmit=document.getElementById('bkSubmit');
+  let bkSelectedTime='';
+  let bkFormLoadedAt=0;
+  let bkLastSlots=[];
+
+  const BK_COPY={
+    en:{
+      loading:'Loading available times…',
+      loadErr:'Could not load live availability right now.',
+      noSlots:'No remaining slots for this day. Please pick another date.',
+      pickSlot:'Please select a time slot first.',
+      fillFields:'Please enter your name and a valid email address.',
+      submitting:'Booking…',
+      submit:'Confirm Google Meet',
+      fallbackWa:'Book via WhatsApp',
+      fallbackMail:'Email instead',
+      dateLabel:(d)=>new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')),
+      timeLabel:(t)=>{const h=Number(t.split(':')[0]);const ap=h>=12?'PM':'AM';const h12=((h+11)%12)+1;return `${h12}:00 ${ap}`;},
+      summary:(d,t,em)=>`<strong>${d}</strong><br>${t} – ${t.replace(':00',':45')} (KSA UTC+3)<br>Invite sent to <strong>${em}</strong>`
+    },
+    ar:{
+      loading:'جاري تحميل الأوقات المتاحة…',
+      loadErr:'تعذّر جلب الأوقات المتاحة حالياً.',
+      noSlots:'لا توجد أوقات متاحة في هذا اليوم. اختر يوماً آخر.',
+      pickSlot:'يرجى اختيار وقت متاح أولاً.',
+      fillFields:'يرجى إدخال الاسم وبريد إلكتروني صحيح.',
+      submitting:'جاري الحجز…',
+      submit:'تأكيد حجز Google Meet',
+      fallbackWa:'الحجز عبر واتساب',
+      fallbackMail:'إرسال بريد',
+      dateLabel:(d)=>new Intl.DateTimeFormat('ar-SA',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')),
+      timeLabel:(t)=>{const h=Number(t.split(':')[0]);const ap=h>=12?'م':'ص';const h12=((h+11)%12)+1;return `${h12}:00 ${ap}`;},
+      summary:(d,t,em)=>`<strong>${d}</strong><br>${t} – ${t.replace(':00',':45')} (بتوقيت السعودية)<br>تم إرسال الدعوة إلى <strong>${em}</strong>`
+    }
+  };
+  function bkT(){return BK_COPY[html.lang==='ar'?'ar':'en'];}
+  function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+  function populateDates(){
+    const prev=bkDate.value;
+    const nowMs=Date.now()+3*3600*1000;
+    const opts=[];
+    for(let i=0;i<=30;i++){
+      const dt=new Date(nowMs+i*86400000);
+      const wd=dt.getUTCDay();
+      if(wd>4)continue;
+      const iso=`${dt.getUTCFullYear()}-${String(dt.getUTCMonth()+1).padStart(2,'0')}-${String(dt.getUTCDate()).padStart(2,'0')}`;
+      opts.push(iso);
+    }
+    bkDate.innerHTML='';
+    opts.forEach(iso=>{
+      const o=document.createElement('option');
+      o.value=iso;o.textContent=bkT().dateLabel(iso);
+      bkDate.appendChild(o);
+    });
+    if(prev&&opts.includes(prev))bkDate.value=prev;
+  }
+
+  function showBkMsg(text,withFallback){
+    bkMsg.className='bk-msg show err';
+    bkMsg.innerHTML=escHtml(text)+(withFallback?fallbackLinks():'');
+  }
+  function clearBkMsg(){bkMsg.className='bk-msg';bkMsg.innerHTML='';}
+  function fallbackLinks(){
+    const d=bkDate.value||'';
+    const t=bkSelectedTime||'';
+    const topic=document.getElementById('bkTopic').value||'';
+    const msg=encodeURIComponent(`Hi Mr. ALA, I'd like to schedule a Google Meet.\nDate: ${d}\nTime: ${t} (KSA)\nTopic: ${topic}`);
+    return `<div class="bk-fallback"><a href="https://wa.me/966534049462?text=${msg}" target="_blank" rel="noopener noreferrer">${bkT().fallbackWa}</a><a href="mailto:mrala@duck.com?subject=${encodeURIComponent('Meeting Request: '+topic)}&body=${msg}">${bkT().fallbackMail}</a></div>`;
+  }
+
+  function renderSlots(slots){
+    bkLastSlots=slots;
+    bkSlots.innerHTML='';
+    if(!slots||!slots.length){
+      bkSlots.innerHTML=`<div class="bk-slots-msg">${bkT().noSlots}</div>`;
+      bkSelectedTime='';return;
+    }
+    const anyAvail=slots.some(s=>s.available);
+    if(!anyAvail){
+      bkSlots.innerHTML=`<div class="bk-slots-msg">${bkT().noSlots}</div>`;
+      bkSelectedTime='';return;
+    }
+    if(bkSelectedTime&&!slots.some(s=>s.time===bkSelectedTime&&s.available))bkSelectedTime='';
+    slots.forEach(s=>{
+      const b=document.createElement('button');
+      b.type='button';b.className='bk-slot'+(bkSelectedTime===s.time?' active':'');
+      b.disabled=!s.available;
+      b.textContent=bkT().timeLabel(s.time);
+      b.addEventListener('click',()=>{
+        bkSelectedTime=s.time;
+        clearBkMsg();
+        bkSlots.querySelectorAll('.bk-slot').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+      });
+      bkSlots.appendChild(b);
+    });
+  }
+
+  async function loadSlots(){
+    const d=bkDate.value;
+    if(!d)return;
+    bkSlots.innerHTML=`<div class="bk-slots-msg">${bkT().loading}</div>`;
+    bkSelectedTime='';
+    try{
+      const r=await fetch(`${API_BASE}/api/slots?date=${encodeURIComponent(d)}`);
+      const data=await r.json();
+      if(!r.ok||!data.ok)throw new Error(data.message||bkT().loadErr);
+      renderSlots(data.slots);
+    }catch(err){
+      bkSlots.innerHTML=`<div class="bk-slots-msg">${escHtml(bkT().loadErr)}</div>`;
+      showBkMsg(bkT().loadErr,true);
+    }
+  }
+
+  function refreshBookingLocale(){
+    if(!bkDate)return;
+    populateDates();
+    if(bkLastSlots.length)renderSlots(bkLastSlots);
+    if(bkSubmit&&!bkSubmit.disabled)bkSubmit.textContent=bkT().submit;
+  }
+
+  function openBooking(){
+    clearBkMsg();
+    bkForm.style.display='block';
+    bkSuccess.classList.remove('show');
+    bkFormLoadedAt=Date.now();
+    populateDates();
+    bkModal.classList.add('open');
+    bkModal.setAttribute('aria-hidden','false');
+    loadSlots();
+  }
+  function closeBooking(){
+    bkModal.classList.remove('open');
+    bkModal.setAttribute('aria-hidden','true');
+  }
+
+  document.querySelectorAll('[data-open-booking]').forEach(el=>el.addEventListener('click',openBooking));
+  document.getElementById('bkClose').addEventListener('click',closeBooking);
+  document.getElementById('bkDone').addEventListener('click',closeBooking);
+  bkModal.addEventListener('click',e=>{if(e.target===bkModal)closeBooking();});
+  bkDate.addEventListener('change',()=>{clearBkMsg();loadSlots();});
+
+  bkForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    clearBkMsg();
+    const name=document.getElementById('bkName').value.trim();
+    const email=document.getElementById('bkEmail').value.trim();
+    const topic=document.getElementById('bkTopic').value;
+    const notes=document.getElementById('bkNotes').value.trim();
+    const company_website=document.getElementById('bkTrap').value;
+    if(!bkSelectedTime){showBkMsg(bkT().pickSlot,false);return;}
+    if(name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){showBkMsg(bkT().fillFields,false);return;}
+
+    bkSubmit.disabled=true;
+    bkSubmit.textContent=bkT().submitting;
+    try{
+      const r=await fetch(`${API_BASE}/api/book`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          date:bkDate.value,
+          time:bkSelectedTime,
+          name,email,topic,notes,
+          lang:html.lang==='ar'?'ar':'en',
+          company_website,
+          formLoadedAt:bkFormLoadedAt
+        })
+      });
+      const data=await r.json();
+      if(r.status===409||data.code==='SLOT_TAKEN'){
+        showBkMsg(data.message||'That slot was just booked. Please pick another time.',false);
+        await loadSlots();
+        return;
+      }
+      if(!r.ok||!data.ok){
+        showBkMsg(data.message||'Booking could not be completed right now.',r.status===503||r.status>=500);
+        return;
+      }
+      bkForm.style.display='none';
+      bkSuccess.classList.add('show');
+      const dStr=bkT().dateLabel(data.date||bkDate.value);
+      const tStr=bkT().timeLabel(data.time||bkSelectedTime);
+      document.getElementById('bkSummary').innerHTML=bkT().summary(escHtml(dStr),escHtml(tStr),escHtml(email));
+      const meetLink=document.getElementById('bkMeetLink');
+      if(data.meetUrl){meetLink.href=data.meetUrl;meetLink.style.display='inline-flex';}
+      else{meetLink.style.display='none';}
+    }catch(err){
+      showBkMsg(bkT().loadErr,true);
+    }finally{
+      bkSubmit.disabled=false;
+      bkSubmit.textContent=bkT().submit;
+    }
+  });
+
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeBooking();}});
 
   const reveals=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
