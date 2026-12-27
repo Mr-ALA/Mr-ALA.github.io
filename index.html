@@ -468,6 +468,16 @@
     padding:14px 16px;margin-bottom:16px;font-size:.89rem;color:#d8d7df;
   }
   .bk-summary strong{color:#fff}
+  .bk-wa-note{
+    border:1px solid rgba(208,160,48,.35);background:rgba(208,160,48,.06);
+    border-radius:8px;padding:12px 14px;margin-bottom:16px;
+    font-size:.84rem;color:#e6e4ec;line-height:1.5;
+  }
+  .bk-wa-btn{
+    display:inline-flex;align-items:center;gap:8px;margin-top:10px;
+    border-color:rgba(208,160,48,.45);padding:8px 14px;font-size:.82rem;
+  }
+  .bk-wa-btn:hover{background:rgba(208,160,48,.12);border-color:var(--gold-hi)}
   @media(max-width:540px){
     .bk-dialog{padding:22px 18px 20px}
     .bk-row{grid-template-columns:1fr;gap:0}
@@ -1048,6 +1058,14 @@
       <p style="font-size:.86rem;color:var(--muted);margin-bottom:16px"
          data-en="Calendar invites with the Google Meet link have been sent to both you and Mr. ALA."
          data-ar="تم إرسال دعوات التقويم مع رابط Google Meet إلى بريدك وبريد مستر علاء."></p>
+      <div class="bk-wa-note">
+        <div data-en="Please message Mr. ALA on WhatsApp to confirm, reschedule, or cancel this meeting."
+             data-ar="يرجى التواصل مع مستر علاء عبر واتساب لتأكيد الاجتماع أو إعادة جدولته أو إلغائه."></div>
+        <a class="btn s bk-wa-btn" id="bkWaLink" href="https://wa.me/966534049462" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+          <span data-en="Message on WhatsApp" data-ar="تواصل عبر واتساب"></span>
+        </a>
+      </div>
       <div class="btn-row">
         <a class="btn p" id="bkMeetLink" href="#" target="_blank" rel="noopener noreferrer" data-en="Join Google Meet" data-ar="فتح Google Meet"></a>
         <button type="button" class="btn s" id="bkDone" data-en="Done" data-ar="تم"></button>
@@ -1089,6 +1107,7 @@
   let bkSelectedTime='';
   let bkFormLoadedAt=0;
   let bkLastSlots=[];
+  let bkLastBooking=null;
 
   const BK_COPY={
     en:{
@@ -1103,7 +1122,8 @@
       fallbackMail:'Email instead',
       dateLabel:(d)=>new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')),
       timeLabel:(t)=>{const h=Number(t.split(':')[0]);const ap=h>=12?'PM':'AM';const h12=((h+11)%12)+1;return `${h12}:00 ${ap}`;},
-      summary:(d,t,em)=>`<strong>${d}</strong><br>${t} – ${t.replace(':00',':45')} (KSA UTC+3)<br>Invite sent to <strong>${em}</strong>`
+      summary:(d,t,em)=>`<strong>${d}</strong><br>${t} – ${t.replace(':00',':45')} (KSA UTC+3)<br>Invite sent to <strong>${em}</strong>`,
+      waConfirmMsg:(d,t,topic,name)=>`Hi Mr. ALA, I just scheduled a Google Meet for ${d} at ${t} (KSA) regarding ${topic} (Name: ${name}). Reaching out to confirm.`
     },
     ar:{
       loading:'جاري تحميل الأوقات المتاحة…',
@@ -1117,7 +1137,8 @@
       fallbackMail:'إرسال بريد',
       dateLabel:(d)=>new Intl.DateTimeFormat('ar-SA',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')),
       timeLabel:(t)=>{const h=Number(t.split(':')[0]);const ap=h>=12?'م':'ص';const h12=((h+11)%12)+1;return `${h12}:00 ${ap}`;},
-      summary:(d,t,em)=>`<strong>${d}</strong><br>${t} – ${t.replace(':00',':45')} (بتوقيت السعودية)<br>تم إرسال الدعوة إلى <strong>${em}</strong>`
+      summary:(d,t,em)=>`<strong>${d}</strong><br>${t} – ${t.replace(':00',':45')} (بتوقيت السعودية)<br>تم إرسال الدعوة إلى <strong>${em}</strong>`,
+      waConfirmMsg:(d,t,topic,name)=>`السلام عليكم مستر علاء، حجزت اجتماع Google Meet يوم ${d} الساعة ${t} (بتوقيت السعودية) بخصوص ${topic} (الاسم: ${name}). أتواصل للتأكيد.`
     }
   };
   function bkT(){return BK_COPY[html.lang==='ar'?'ar':'en'];}
@@ -1200,16 +1221,32 @@
     }
   }
 
+  function updateSuccessView(){
+    if(!bkLastBooking)return;
+    const dStr=bkT().dateLabel(bkLastBooking.date);
+    const tStr=bkT().timeLabel(bkLastBooking.time);
+    document.getElementById('bkSummary').innerHTML=bkT().summary(escHtml(dStr),escHtml(tStr),escHtml(bkLastBooking.email));
+    const meetLink=document.getElementById('bkMeetLink');
+    if(bkLastBooking.meetUrl){meetLink.href=bkLastBooking.meetUrl;meetLink.style.display='inline-flex';}
+    else{meetLink.style.display='none';}
+    const waLink=document.getElementById('bkWaLink');
+    if(waLink){
+      waLink.href=`https://wa.me/966534049462?text=${encodeURIComponent(bkT().waConfirmMsg(dStr,tStr,bkLastBooking.topic,bkLastBooking.name))}`;
+    }
+  }
+
   function refreshBookingLocale(){
     if(!bkDate)return;
     populateDates();
     if(bkLastSlots.length)renderSlots(bkLastSlots);
+    if(bkLastBooking)updateSuccessView();
     if(bkSubmit&&!bkSubmit.disabled)bkSubmit.textContent=bkT().submit;
   }
   bookingReady=true;
 
   function openBooking(){
     clearBkMsg();
+    bkLastBooking=null;
     bkForm.style.display='block';
     bkSuccess.classList.remove('show');
     bkFormLoadedAt=Date.now();
@@ -1267,12 +1304,15 @@
       }
       bkForm.style.display='none';
       bkSuccess.classList.add('show');
-      const dStr=bkT().dateLabel(data.date||bkDate.value);
-      const tStr=bkT().timeLabel(data.time||bkSelectedTime);
-      document.getElementById('bkSummary').innerHTML=bkT().summary(escHtml(dStr),escHtml(tStr),escHtml(email));
-      const meetLink=document.getElementById('bkMeetLink');
-      if(data.meetUrl){meetLink.href=data.meetUrl;meetLink.style.display='inline-flex';}
-      else{meetLink.style.display='none';}
+      bkLastBooking={
+        date:data.date||bkDate.value,
+        time:data.time||bkSelectedTime,
+        email,
+        topic,
+        name,
+        meetUrl:data.meetUrl||''
+      };
+      updateSuccessView();
     }catch(err){
       showBkMsg(bkT().loadErr,true);
     }finally{
