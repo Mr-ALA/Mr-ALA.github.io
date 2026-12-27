@@ -1059,12 +1059,13 @@
 <script>
   const API_BASE='https://mrala-booking.mrala.workers.dev';
   const html=document.documentElement,btn=document.getElementById('lang');
+  let bookingReady=false;
   function set(l){
     html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
     document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset[l]);
     btn.textContent=l==='ar'?'English':'العربية';
     localStorage.setItem('lang',l);
-    if(typeof refreshBookingLocale==='function')refreshBookingLocale();
+    if(bookingReady)refreshBookingLocale();
   }
   btn.onclick=()=>set(html.lang==='ar'?'en':'ar');
   const params=new URLSearchParams(location.search);
@@ -1205,6 +1206,7 @@
     if(bkLastSlots.length)renderSlots(bkLastSlots);
     if(bkSubmit&&!bkSubmit.disabled)bkSubmit.textContent=bkT().submit;
   }
+  bookingReady=true;
 
   function openBooking(){
     clearBkMsg();
