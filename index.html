@@ -1117,16 +1117,28 @@
   const API_BASE='https://mrala-booking.mrala.workers.dev';
   const html=document.documentElement,btn=document.getElementById('lang');
   let bookingReady=false;
-  function set(l){
+  function set(l,syncHash=true){
     html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
     document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset[l]);
     btn.textContent=l==='ar'?'English':'العربية';
     localStorage.setItem('lang',l);
+    if(syncHash&&typeof history!=='undefined'&&history.replaceState){
+      const base=location.pathname+location.search;
+      if(l==='ar'&&location.hash.toLowerCase()!=='#ar'){
+        history.replaceState(null,'',base+'#ar');
+      }else if(l==='en'&&location.hash.toLowerCase()==='#ar'){
+        history.replaceState(null,'',base);
+      }
+    }
     if(bookingReady)refreshBookingLocale();
   }
-  btn.onclick=()=>set(html.lang==='ar'?'en':'ar');
+  btn.onclick=()=>set(html.lang==='ar'?'en':'ar',true);
+  window.addEventListener('hashchange',()=>{
+    if(location.hash.toLowerCase()==='#ar'&&html.lang!=='ar')set('ar',false);
+  });
   const params=new URLSearchParams(location.search);
-  set(params.get('lang')==='ar'?'ar':'en');
+  const initAr=location.hash.toLowerCase()==='#ar'||params.get('lang')==='ar';
+  set(initAr?'ar':'en',initAr);
   document.getElementById('y').textContent=new Date().getFullYear();
 
   const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
