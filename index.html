@@ -138,7 +138,11 @@
   .stat small{display:block;color:var(--muted);font-size:.86rem;line-height:1.45}
 
   /* Sections */
-  section{padding:84px 0;border-bottom:1px solid var(--line);scroll-margin-top:68px}
+  section{
+    min-height:calc(100svh - 68px);
+    display:flex;flex-direction:column;justify-content:center;
+    padding:72px 0 48px;border-bottom:1px solid var(--line);scroll-margin-top:68px;
+  }
   section:last-of-type{border-bottom:0}
   .sec-head{
     display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
@@ -1373,6 +1377,26 @@
   });
 
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeBooking();}});
+
+  document.querySelectorAll('.scroll-cue').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const href=a.getAttribute('href')||'';
+      if(!href.startsWith('#'))return;
+      const target=document.querySelector(href);
+      if(!target)return;
+      e.preventDefault();
+      let collapseOffset=0;
+      const cueWrap=a.closest('.cue-wrap');
+      if(cueWrap&&!cueWrap.classList.contains('dismissed')){
+        const owner=cueWrap.closest('section,header');
+        if(owner&&owner.offsetHeight>window.innerHeight){
+          collapseOffset=cueWrap.offsetHeight+(parseFloat(getComputedStyle(cueWrap).marginTop)||0);
+        }
+      }
+      const targetTop=Math.max(0,target.getBoundingClientRect().top+window.scrollY-68-collapseOffset);
+      window.scrollTo({top:targetTop,behavior:'smooth'});
+    });
+  });
 
   const reveals=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
